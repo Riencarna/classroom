@@ -1,10 +1,13 @@
 // =============================================
 // CONSTANTS
 // =============================================
-const APP_VERSION = 'v1.24.0';
+const APP_VERSION = 'v1.24.1';
 const FEEDBACK_URL = 'https://forms.gle/y48um84BTrBVn2Nt6';
 const SCHOOLBELL_DEFAULT_URL = 'https://v4.schoolbell-e.com/ko/gate/login';
 const UPDATE_HISTORY = [
+  { version: 'v1.24.1', notes: [
+    '설정 → 학사 일정 / 날짜별 시간표에서 ‘오늘 시간표’ 변경 내역을 한 번에 삭제할 수 있어요'
+  ]},
   { version: 'v1.24.0', notes: [
     '학급 도구에 자리 정하기와 수업 벨을 추가했어요',
     '학생 명단으로 자리를 섞고 고정 자리·빈자리를 지정할 수 있어요',
@@ -2165,6 +2168,9 @@ function renderAcademicEventList() {
   container.innerHTML = '';
 
   const events = getAcademicEvents().slice().sort((a, b) => a.date.localeCompare(b.date));
+  const quickCount = events.filter(event => event.quickOnly).length;
+  document.getElementById('quickHistoryActions').hidden = quickCount === 0;
+  document.getElementById('quickHistoryCount').textContent = quickCount + '건';
   if (!events.length) {
     const empty = document.createElement('div');
     empty.className = 'event-empty';
@@ -2284,6 +2290,33 @@ function saveAcademicEvent() {
   updateAcademicEventBanner(new Date());
   if (settings.timetableMode) renderTimetableDisplay();
   showToast('학사 일정이 저장되었어요');
+}
+
+function deleteAllQuickTimetables() {
+  const events = getAcademicEvents();
+  const changes = events.filter(event => event.quickOnly);
+  if (!changes.length) return;
+
+  const today = getTodayDateKey();
+  const includesToday = changes.some(event => event.date === today);
+  const message = '‘오늘 시간표’로 저장한 변경 내역 ' + changes.length + '건을 모두 삭제할까요?\n\n'
+    + (includesToday ? '오늘은 다시 기본 시간표가 적용됩니다.\n' : '')
+    + '기본 시간표와 직접 등록한 학사 일정은 유지됩니다.\n삭제한 내역은 복구할 수 없습니다.';
+  if (!confirm(message)) return;
+
+  const selected = getSelectedAcademicEvent();
+  viewData.academicEvents = events.filter(event => !event.quickOnly);
+  if (selected?.quickOnly) {
+    clearAcademicEventForm();
+  } else {
+    saveViewData();
+    renderAcademicEventList();
+  }
+  if (includesToday) {
+    lastTimetableMin = -1;
+    updateClock();
+  }
+  showToast('오늘 시간표 변경 내역을 모두 삭제했어요');
 }
 
 function deleteAcademicEvent(dateKey) {

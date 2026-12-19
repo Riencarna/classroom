@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>우리 반 배경화면</title>
-<link rel="stylesheet" href="style.css?v=1.24.0">
+<link rel="stylesheet" href="style.css?v=1.24.1">
 <link rel="stylesheet" href="image-tool.css?v=1.21.0">
 <link rel="stylesheet" href="lesson-tools.css?v=1.24.0">
 </head>
@@ -226,7 +226,7 @@
     </button>
   </div>
 </div>
-<button class="version-label" onclick="openChangelog()" aria-label="버전 기록 보기">v1.24.0</button>
+<button class="version-label" onclick="openChangelog()" aria-label="버전 기록 보기">v1.24.1</button>
 <button class="feedback-btn" onclick="openFeedback()" title="의견 보내기" aria-label="의견 보내기">&#x1F4EC; 의견 보내기</button>
 <button class="dev-notes-btn" onclick="openDeveloperNotes()" title="개발자 소식" aria-label="개발자 소식">&#x1F4E2; 개발자 소식<span class="dev-notes-badge" id="devNotesBadge" style="display:none"></span></button>
 
@@ -456,6 +456,10 @@
         <button class="tt-auto-btn" onclick="saveAcademicEvent()">일정 저장</button>
         <button class="tt-reset-btn" onclick="startNewAcademicEvent()">새 일정</button>
       </div>
+      <div class="quick-history-actions" id="quickHistoryActions" hidden>
+        <span>오늘 시간표 변경 내역 <strong id="quickHistoryCount"></strong></span>
+        <button type="button" class="event-mini-btn delete" onclick="deleteAllQuickTimetables()" aria-label="오늘 시간표 변경 내역 전체 삭제">전체 삭제</button>
+      </div>
       <div class="event-list" id="academicEventList"></div>
       <div class="event-schedule-card" id="eventScheduleCard">
         <div class="event-schedule-header">
@@ -532,6 +536,10 @@
       <button class="modal-close" onclick="closeChangelog()" aria-label="닫기">&#10005;</button>
     </div>
     <div class="changelog-list">
+      <div class="changelog-item">
+        <div class="changelog-item-header"><span class="changelog-version">v1.24.1</span></div>
+        <div class="changelog-desc">설정 → 학사 일정 / 날짜별 시간표에서 ‘오늘 시간표’로 저장한 변경 내역을 한 번에 삭제할 수 있습니다. 기본 시간표와 직접 등록한 학사 일정은 그대로 유지됩니다.</div>
+      </div>
       <div class="changelog-item">
         <div class="changelog-item-header"><span class="changelog-version">v1.24.0</span></div>
         <div class="changelog-desc">학급 도구에 자리 정하기와 수업 벨을 추가했습니다. 학생 명단을 등록하거나 랜덤 뽑기 명단을 불러와 자리를 섞고, 고정 자리와 빈자리를 지정할 수 있습니다. 배치는 자동 저장되며 설정 내보내기에 포함됩니다. 수업 벨은 세 가지 소리와 별도 음량 조절·멈추기를 지원합니다.</div>
@@ -1012,7 +1020,7 @@
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
 <script src="neis-api.js"></script>
-<script src="script.js?v=1.24.0-counter-kst"></script>
+<script src="script.js?v=1.24.1"></script>
 <script src="image-tool.js?v=1.21.0"></script>
 <script src="lesson-tools.js?v=1.24.0"></script>
 </body>
